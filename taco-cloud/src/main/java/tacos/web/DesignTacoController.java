@@ -21,6 +21,9 @@ import tacos.Ingredient.Type;
 import tacos.TacoOrder;
 import tacos.Taco;
 import tacos.data.IngredientRepository;
+import java.security.Principal;
+import tacos.User;
+import tacos.data.UserRepository;
 
 @Slf4j
 @Controller
@@ -29,11 +32,14 @@ import tacos.data.IngredientRepository;
 public class DesignTacoController {
 
   private final IngredientRepository ingredientRepo;
+private final UserRepository userRepo;
 
-  public DesignTacoController(
-        IngredientRepository ingredientRepo) {
-    this.ingredientRepo = ingredientRepo;
-  }
+public DesignTacoController(
+    IngredientRepository ingredientRepo,
+    UserRepository userRepo) {
+  this.ingredientRepo = ingredientRepo;
+  this.userRepo = userRepo;
+}
 
   @ModelAttribute
   public void addIngredientsToModel(Model model) {
@@ -56,6 +62,11 @@ public class DesignTacoController {
   public Taco taco() {
     return new Taco();
   }
+  @ModelAttribute(name = "user")
+public User user(Principal principal) {
+  String username = principal.getName();
+  return userRepo.findByUsername(username);
+}
 
   @GetMapping
   public String showDesignForm() {

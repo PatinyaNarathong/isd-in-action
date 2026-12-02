@@ -10,7 +10,7 @@
   <h1>Login</h1>
   <img th:src="@{/images/TacoCloud.png}" alt="Taco Cloud" />
 
-  <div th:if="${param.error}" class="validationError">
+  <div th:if="${param.error != null}" class="validationError">
     Unable to login. Check your username and password.
   </div>
 
